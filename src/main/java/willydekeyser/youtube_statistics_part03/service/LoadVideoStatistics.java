@@ -20,7 +20,7 @@ public class LoadVideoStatistics {
         this.youTubeStatisticsRepository = youTubeStatisticsRepository;
     }
 
-    @Scheduled(fixedRate = 900000)
+    @Scheduled(cron = "0 */15 * * * *") // or fixedRate = 900000
     public void loadVideos() {
         List<Video> videos = youTubeStatisticsRepository.findAll();
         videos.forEach(video -> {
@@ -28,7 +28,5 @@ public class LoadVideoStatistics {
             video.addStatistics(new Statistics(response.statistics().viewCount(), response.statistics().likeCount(), response.statistics().commentCount()));
             youTubeStatisticsRepository.save(video);
         });
-
     }
-
 }

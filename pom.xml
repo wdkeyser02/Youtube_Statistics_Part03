@@ -12,7 +12,7 @@
 	<artifactId>Youtube_Statistics_Part03</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>Youtube_Statistics_Part03</name>
-	<description>Youtube_Statistics_Part03</description>
+	<description>YouTube_Statistics_Part03</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -45,7 +45,7 @@
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
-	        <version>26.7.0</version>
+	        <version>26.10.0</version>
 			<scope>runtime</scope>
         </dependency>
 
