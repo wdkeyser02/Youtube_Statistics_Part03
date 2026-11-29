@@ -20,7 +20,7 @@ public class LoadVideoStatistics {
         this.youTubeStatisticsRepository = youTubeStatisticsRepository;
     }
 
-    @Scheduled(cron = "0 */15 * * * *") // or fixedRate = 900000
+    @Scheduled(cron = "${youtube.loadVideos.cron.job}") // or fixedRate = 900000
     public void loadVideos() {
         List<Video> videos = youTubeStatisticsRepository.findAll();
         videos.forEach(video -> {
