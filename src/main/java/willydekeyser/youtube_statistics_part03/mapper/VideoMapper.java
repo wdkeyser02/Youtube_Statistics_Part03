@@ -19,4 +19,10 @@ public class VideoMapper {
         return new Video(videoItem.kind(), videoItem.etag(), videoItem.id(), snippet, statistics, videoItem.contentDetails().duration());
     }
 
+    public Video Dto_to_Video_OnStartup(YouTubeVideoApiResponse.VideoItem videoItem) {
+        Snippet snippet = new Snippet(videoItem.snippet().title(), videoItem.snippet().description(), videoItem.snippet().publishedAt(), videoItem.snippet().channelTitle());
+        List<Statistics> statistics = List.of();
+        return new Video(videoItem.kind(), videoItem.etag(), videoItem.id(), snippet, statistics, videoItem.contentDetails().duration());
+    }
+
 }

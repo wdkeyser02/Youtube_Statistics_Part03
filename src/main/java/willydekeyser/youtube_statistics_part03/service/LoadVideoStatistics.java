@@ -26,7 +26,7 @@ public class LoadVideoStatistics {
         videos.forEach(video -> {
             YouTubeVideoApiResponse.VideoItem response = youTubeService.getVideoDetails(video.getVideoid());
             video.addStatistics(new Statistics(response.statistics().viewCount(), response.statistics().likeCount(), response.statistics().commentCount()));
-            youTubeStatisticsRepository.save(video);
+            youTubeStatisticsRepository. save(video);
         });
     }
 }

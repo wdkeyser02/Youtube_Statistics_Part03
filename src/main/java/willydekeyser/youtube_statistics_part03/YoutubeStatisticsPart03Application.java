@@ -43,15 +43,15 @@ public class YoutubeStatisticsPart03Application {
 			YouTubeVideoApiResponse.VideoItem response;
 			if (!youTubeStatisticsRepository.existsByVideoid(apiVideo1Id)) {
 				response = youTubeService.getVideoDetails(apiVideo1Id);
-				youTubeStatisticsRepository.save(videoMapper.Dto_to_Video(response));
+				youTubeStatisticsRepository.save(videoMapper.Dto_to_Video_OnStartup(response));
 			}
 			if (!youTubeStatisticsRepository.existsByVideoid(apiVideo2Id)) {
 				response = youTubeService.getVideoDetails(apiVideo2Id);
-				youTubeStatisticsRepository.save(videoMapper.Dto_to_Video(response));
+				youTubeStatisticsRepository.save(videoMapper.Dto_to_Video_OnStartup(response));
 			}
 			if (!youTubeStatisticsRepository.existsByVideoid(apiVideo3Id)) {
 				response = youTubeService.getVideoDetails(apiVideo3Id);
-				youTubeStatisticsRepository.save(videoMapper.Dto_to_Video(response));
+				youTubeStatisticsRepository.save(videoMapper.Dto_to_Video_OnStartup(response));
 			}
 		};
 	}
