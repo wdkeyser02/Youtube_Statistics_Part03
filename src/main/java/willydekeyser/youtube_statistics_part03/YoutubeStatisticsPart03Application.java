@@ -38,20 +38,19 @@ public class YoutubeStatisticsPart03Application {
 
 	@Bean
     CommandLineRunner runner() {
-		return args -> {
-			IO.println("CommandLineRunner running in the YoutubeStatisticsPart03Application...");
-			YouTubeVideoApiResponse.VideoItem response;
+		return _ -> {
+			//IO.println("CommandLineRunner running in the YoutubeStatisticsPart03Application...");
 			if (!youTubeStatisticsRepository.existsByVideoid(apiVideo1Id)) {
-				response = youTubeService.getVideoDetails(apiVideo1Id);
-				youTubeStatisticsRepository.save(videoMapper.Dto_to_Video_OnStartup(response));
+				YouTubeVideoApiResponse.VideoItem response1 = youTubeService.getVideoDetails(apiVideo1Id);
+				youTubeStatisticsRepository.save(videoMapper.Dto_to_Video_OnStartup(response1));
 			}
 			if (!youTubeStatisticsRepository.existsByVideoid(apiVideo2Id)) {
-				response = youTubeService.getVideoDetails(apiVideo2Id);
-				youTubeStatisticsRepository.save(videoMapper.Dto_to_Video_OnStartup(response));
+				YouTubeVideoApiResponse.VideoItem response2 = youTubeService.getVideoDetails(apiVideo2Id);
+				youTubeStatisticsRepository.save(videoMapper.Dto_to_Video_OnStartup(response2));
 			}
 			if (!youTubeStatisticsRepository.existsByVideoid(apiVideo3Id)) {
-				response = youTubeService.getVideoDetails(apiVideo3Id);
-				youTubeStatisticsRepository.save(videoMapper.Dto_to_Video_OnStartup(response));
+				YouTubeVideoApiResponse.VideoItem response3 = youTubeService.getVideoDetails(apiVideo3Id);
+				youTubeStatisticsRepository.save(videoMapper.Dto_to_Video_OnStartup(response3));
 			}
 		};
 	}

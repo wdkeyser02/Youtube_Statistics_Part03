@@ -6,5 +6,5 @@ import willydekeyser.youtube_statistics_part03.model.Video;
 public interface YouTubeStatisticsRepository extends JpaRepository<Video, Long> {
 
     boolean existsByVideoid(String videoId);
-    Video findByVideoid(String wb8TqHd4E8);
+    Video findByVideoid(String videoId);
 }

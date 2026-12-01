@@ -5,14 +5,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import willydekeyser.youtube_statistics_part03.model.Statistics;
 import willydekeyser.youtube_statistics_part03.model.Video;
-import willydekeyser.youtube_statistics_part03.repository.YouTubeStatisticsRepository;
+import willydekeyser.youtube_statistics_part03.service.YouTubeService;
 
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.IntStream;
 
 @Controller
 public class ViewController {
@@ -24,10 +21,10 @@ public class ViewController {
     @Value("${youtube.api.video3.id}")
     private String apiVideo3Id; // vRQgnSHaGak
 
-    private final YouTubeStatisticsRepository youTubeStatisticsRepository;
+    private final YouTubeService youTubeService;
 
-    public ViewController(YouTubeStatisticsRepository youTubeStatisticsRepository) {
-        this.youTubeStatisticsRepository = youTubeStatisticsRepository;
+    public ViewController(YouTubeService youTubeService) {
+        this.youTubeService = youTubeService;
     }
 
     @GetMapping("/")
@@ -44,45 +41,22 @@ public class ViewController {
         List<String> values1 = new ArrayList<>();
         List<String> values2 = new ArrayList<>();
         List<String> values3 = new ArrayList<>();
-        Video video1 = youTubeStatisticsRepository.findByVideoid(apiVideo1Id);
-        Video video2 = youTubeStatisticsRepository.findByVideoid(apiVideo2Id);
-        Video video3 = youTubeStatisticsRepository.findByVideoid(apiVideo3Id);
+        Video video1 = youTubeService.getVideo(apiVideo1Id);
+        Video video2 = youTubeService.getVideo(apiVideo2Id);
+        Video video3 = youTubeService.getVideo(apiVideo3Id);
         if (video1 != null && video2 != null && video3 != null) {
             switch (chartOptions) {
                 case "total":
-                    labels = video1.getStatistics().stream()
-                            .map(stats -> stats.getDateTime().format(DateTimeFormatter.ofPattern("HH:mm")))
-                            .toList();
-                    values1 = video1.getStatistics().stream()
-                            .map(Statistics::getViewCount)
-                            .toList();
-                    values2 = video2.getStatistics().stream()
-                            .map(Statistics::getViewCount)
-                            .toList();
-                    values3 = video3.getStatistics().stream()
-                            .map(Statistics::getViewCount)
-                            .toList();
+                    labels = youTubeService.getTotalLabels(video1);
+                    values1 = youTubeService.getTotalValues(video1);
+                    values2 = youTubeService.getTotalValues(video2);
+                    values3 = youTubeService.getTotalValues(video3);
                     break;
                 case "views":
-                    labels = video1.getStatistics().stream()
-                            .skip(1)
-                            .map(stats -> stats.getDateTime().format(DateTimeFormatter.ofPattern("HH:mm")))
-                            .toList();
-                    values1 = IntStream.range(1, video1.getStatistics().size())
-                            .map(i -> Integer.parseInt(video1.getStatistics().get(i).getViewCount())
-                                    - Integer.parseInt(video1.getStatistics().get(i - 1).getViewCount()))
-                            .mapToObj(String::valueOf)
-                            .toList();
-                    values2 = IntStream.range(1, video1.getStatistics().size())
-                            .map(i -> Integer.parseInt(video2.getStatistics().get(i).getViewCount())
-                                    - Integer.parseInt(video2.getStatistics().get(i - 1).getViewCount()))
-                            .mapToObj(String::valueOf)
-                            .toList();
-                    values3 = IntStream.range(1, video3.getStatistics().size())
-                            .map(i -> Integer.parseInt(video3.getStatistics().get(i).getViewCount())
-                                    - Integer.parseInt(video3.getStatistics().get(i - 1).getViewCount()))
-                            .mapToObj(String::valueOf)
-                            .toList();
+                    labels = youTubeService.getViewsLabels(video1);
+                    values1 = youTubeService.getViewsValues(video1);
+                    values2 = youTubeService.getViewsValues(video2);
+                    values3 = youTubeService.getViewsValues(video3);
                     break;
             }
         }
